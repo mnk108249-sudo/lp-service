@@ -1,0 +1,311 @@
+:root {
+  --cream: #fbf3e7;
+  --peach: #f6dcc6;
+  --green: #2f5d3e;
+  --green-dark: #23472f;
+  --brown: #3f2a1d;
+  --white: #fffdf9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.5;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--green);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.container--narrow {
+  max-width: 720px;
+}
+
+/* ヒーロー */
+.hero {
+  padding: 72px 0 80px;
+  background: linear-gradient(180deg, var(--peach), var(--cream));
+  text-align: center;
+}
+
+.hero .container {
+  max-width: 800px;
+}
+
+.hero h1 {
+  margin-bottom: 28px;
+  color: var(--green);
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+}
+
+.hero-target {
+  margin-bottom: 28px;
+}
+
+.hero-price {
+  margin-bottom: 32px;
+  padding: 16px 18px;
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  background: var(--white);
+  font-weight: 700;
+}
+
+.button {
+  display: inline-block;
+  width: 100%;
+  max-width: 400px;
+  padding: 16px 20px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  word-break: auto-phrase;
+}
+
+.button:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+}
+
+/* 共通セクション */
+.section {
+  padding: 72px 0;
+}
+
+.section--white {
+  background: var(--white);
+}
+
+.section h2 {
+  margin-bottom: 40px;
+  color: var(--green);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  text-align: center;
+}
+
+/* 見本・実績 */
+.cards,
+.plans,
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards,
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 4px 18px rgba(63, 42, 29, 0.1);
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* 縦長の作品写真は切れないように全体を表示する */
+.card-image--contain {
+  background: #fbe8f6;
+  object-fit: contain;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 20px 26px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.card-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 24px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  background: var(--green);
+  color: var(--white);
+}
+
+/* 進め方 */
+.steps {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 32px;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--cream);
+  font-weight: 700;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+}
+
+/* 料金 */
+.plan {
+  padding: 28px 22px;
+  border: 1px solid var(--green);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.plan h3 {
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.plan-price {
+  margin: 8px 0 20px;
+  color: var(--green);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.plan-monitor {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.plan-list {
+  margin: 0;
+  padding: 16px 0 0 1.3em;
+  border-top: 1px solid var(--peach);
+}
+
+.plan-list li + li {
+  margin-top: 8px;
+}
+
+.plans-note {
+  margin-top: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 申し込み・フッター */
+.contact {
+  background: var(--peach);
+  text-align: center;
+}
+
+.contact-note {
+  margin-top: 20px;
+}
+
+.footer {
+  padding: 32px 20px;
+  background: var(--green);
+  color: var(--white);
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 112px 0 120px;
+  }
+
+  .section {
+    padding: 104px 0;
+  }
+
+  .cards,
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+}
